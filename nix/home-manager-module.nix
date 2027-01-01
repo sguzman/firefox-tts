@@ -20,6 +20,6 @@ in {
     };
 
     home.file.".mozilla/native-messaging-hosts/com.sguzman.firefox_tts.linux_piper.json".source =
-      packageSet.nativeMessagingManifest;
+      packageSet."native-messaging-manifest";
   };
 }
