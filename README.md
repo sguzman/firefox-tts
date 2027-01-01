@@ -27,3 +27,7 @@ Pinned source snapshot: [`sguzman/edge-tts` `a568fd554`](https://github.com/sguz
 ## Installation
 
 **Development testing only; not a final release.** See [Linux setup, temporary testing and recovery](docs/INSTALLATION.md). Keep the original Edge extension and user data untouched.
+
+## Optional Nix packaging and QA
+
+The [Nix flake](docs/NIX.md) provides a pinned CPU-only Piper runtime and Amy Low voice, a Home Manager module for Firefox Developer Edition, and a QA shell. The setup is opt-in; the project’s roadmap score and release status are unchanged.
