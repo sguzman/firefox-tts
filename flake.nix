@@ -8,14 +8,17 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
 
-      piperRuntime = pkgs.python3.withPackages (_: [
+      # Nixpkgs packages Piper as an application. Mark it as a Python
+      # module so withPackages adds the piper import to site-packages.
+      piperModule = pkgs.python3Packages.toPythonModule
         (pkgs.piper-tts.override {
           withAlignment = false;
           withHTTP = false;
           withJapanese = false;
           withTrain = false;
-        })
-      ]);
+        });
+
+      piperRuntime = pkgs.python3.withPackages (_: [ piperModule ]);
 
       amyModel = pkgs.fetchurl {
         name = "en_US-amy-low.onnx";
