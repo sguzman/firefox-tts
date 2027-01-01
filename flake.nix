@@ -75,6 +75,7 @@
       nativeHost = pkgs.writeShellScriptBin "firefox-tts-piper-native-host" ''
         export CUDA_VISIBLE_DEVICES=""
         export EDGE_TTS_PIPER_VOICE_DIR="${amyLowVoice}"
+        export PATH="${pkgs.ffmpeg}/bin:$PATH"
         exec "${piperRuntime}/bin/python" "${self}/native/linux-piper/linux_piper_host.py" "$@"
       '';
 
