@@ -55,7 +55,7 @@
 
         installPhase = ''
           runHook preInstall
-          addon_dir="$out/share/mozilla/extensions/{ec803f7c-c20a-464f-9b0e-13a3a9e97384}"
+          addon_dir="$out/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}"
           mkdir -p "$addon_dir"
           python tools/build_xpi.py --output "$TMPDIR/firefox-tts-0.1.2.xpi"
           install -m 0444 "$TMPDIR/firefox-tts-0.1.2.xpi" "$addon_dir/firefox-tts@sguzman.dev.xpi"
